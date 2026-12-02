@@ -65,6 +65,7 @@ Both must pass before you hand work back. CI pins ruff (`RUFF_VERSION` in `ci.ym
 - **Sign-in (optional).** `serve(..., auth=...)` takes a `SignIn` object from the host (harbor). The server checks the `Host` first, then asks `auth.user(headers)` who sent the request. Signed out, only what `auth.public(method, path)` allows gets through. A page request is sent to `auth.login_path` (303), and anything else gets 401. `current_user()` returns the request's user from a thread-local, which is set before an API runs and cleared after, in a `finally`. The server never creates sessions or reads passwords; that stays in the host. An optional `auth.allows(user, method, path)` can refuse a signed-in request with 403. Without `auth`, nothing changes and `current_user()` is None. `post` may return a third item, extra headers (a sign-in action uses it for `Set-Cookie`).
 - **Queue state changes happen under `self._cond`.** Call `_emit` outside the lock. Workers check `job.cancel` between images only, so keep per-image work short.
 - **The page must work offline and in dark mode.** Colours are CSS variables on `:root`, with a `prefers-color-scheme: dark` override. `render()` rewrites only the stats and table body every second; keep the form and the folder-picker `<dialog>` outside those, or the poll will reset what the user is typing.
+- **Its look follows harbor's `docs/design.md`** (colours, pieces, behaviour, words), because harbor's Convert tab is this page's body (`harbor/ui/convert.html`). Carry a page change over there by hand. Where this page differs: it's one page with no sidebar, sub-tabs, accounts or sign-in dialog. `store` keys use the `cbzwebp.` prefix, which harbor's page and dl-queue's share, so a remembered value carries across.
 - **Keep the shared code in step with dl-queue.** dl-queue can't depend on this repo (it would pull in Pillow), so it carries copies. harbor's tests compare the three Python copies and fail when they drift; the page markup you compare by eye. When you change one side, change the other:
 
   | Here | In dl-queue |
@@ -72,7 +73,7 @@ Both must pass before you hand work back. CI pins ruff (`RUFF_VERSION` in `ci.ym
   | `class BaseQueue` in `cbzwebp/jobqueue.py` | `class BaseQueue` in `dlqueue/basequeue.py` |
   | the generic server part of `cbzwebp/web.py` (between the `generic server part` markers) | the same part of `dlqueue/web.py` |
   | `normalize_path` in `cbzwebp/core.py` | `normalize_path` in `dlqueue/paths.py` |
-  | the folder-picker markup, CSS and JS in `ui.html` | the same in `dlqueue/ui.html` and harbor's `harbor/ui.html` |
+  | the folder-picker markup, CSS and JS in `ui.html` | the same in `dlqueue/ui.html` and harbor's `harbor/ui/shell.html` |
 
 ## Watch folders
 
