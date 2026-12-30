@@ -12,7 +12,7 @@ It is one of three related repos:
 |---|---|
 | `cbz-webp` (this one, public) | The converter |
 | `dl-queue` (public) | A download queue with API-key support. Independent of this repo |
-| `harbor` (private) | Installs both and serves them on one two-tab page. It imports `cbzwebp.web.serve`, `ConvertAPI` and `JobQueue`, so treat those as public API |
+| `harbor` (public) | Installs both and serves them on one two-tab page. It imports `cbzwebp.web.serve`, `ConvertAPI` and `JobQueue`, so treat those as public API |
 
 | Path | What it is |
 |---|---|
